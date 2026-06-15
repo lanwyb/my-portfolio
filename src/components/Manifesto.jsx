@@ -11,9 +11,11 @@ import {
  * All knobs live here. Adjust without digging into render code.
  * ─────────────────────────────────────────────────────────────── */
 
-// Gradient endpoints. WHITE is the "lit" end, GRAY is the "dim" end.
-const WHITE = '#ffffff'
-const GRAY = '#1a1a1a' // tweak dimness here (e.g. #0f0f0f near-invisible, #4b4b4b lighter)
+// Gradient endpoints. LIT is the fully-revealed color; DIM is the entering /
+// unrevealed color. Light theme: dim text is a faint gray that almost dissolves
+// into the white background, fully-revealed text is near-black for max contrast.
+const LIT = '#0a0a0a' // tweak: #000000 pure black, #171717 softer, #404040 mid-gray
+const DIM = '#d4d4d4' // tweak: #e5e5e5 fainter, #b8b8b8 stronger, #f0f0f0 near-invisible
 
 // Diagonal direction. 135deg = top-left → bottom-right. Try 120deg for a
 // flatter sweep, 150deg for a steeper one.
@@ -81,12 +83,12 @@ export default function Manifesto() {
 
   // Map smoothed progress 0→1 to backgroundPosition "100% 100%" → "0% 0%".
   //   At "100% 100%": bottom-right of the oversized gradient aligns with the
-  //   text — that region is the GRAY end of the 135° gradient, so text reads
-  //   gray.
-  //   At "0% 0%":     top-left of the gradient aligns — that region is WHITE,
-  //   so text reads white.
-  // The result: white sweeps in diagonally from the top-left corner of the
-  // text block as the section passes through the viewport. Reverses fluidly
+  //   text — that region is the DIM end of the 135° gradient, so text reads
+  //   as a ghosted light-gray on the white background.
+  //   At "0% 0%":     top-left of the gradient aligns — that region is LIT
+  //   (near-black), so text reads crisp dark on white.
+  // The result: dark text sweeps in diagonally from the top-left corner of
+  // the block as the section passes through the viewport. Reverses fluidly
   // on scroll-up because scrollYProgress (and the spring chasing it) tracks
   // scroll position both directions.
   const backgroundPositionX = useTransform(smooth, [0, 1], ['100%', '0%'])
@@ -94,19 +96,19 @@ export default function Manifesto() {
 
   // Build the gradient once. Static parts go in a plain object; the animated
   // backgroundPosition is the only MotionValue.
-  const gradientImage = `linear-gradient(${GRADIENT_ANGLE}, ${WHITE} 0%, ${WHITE} ${STOP_WHITE_END}, ${GRAY} ${STOP_GRAY_START}, ${GRAY} 100%)`
+  const gradientImage = `linear-gradient(${GRADIENT_ANGLE}, ${LIT} 0%, ${LIT} ${STOP_WHITE_END}, ${DIM} ${STOP_GRAY_START}, ${DIM} 100%)`
 
   return (
     <section
       id="manifesto"
       ref={ref}
-      className="relative bg-neutral-950"
+      className="relative bg-white"
     >
       {/* Normal flow, no sticky/pin. Generous vertical padding gives the
           section enough scroll-room for the sweep to play out smoothly. */}
       <div className="mx-auto max-w-4xl px-6 py-40 md:px-12 md:py-56 lg:py-72">
         {prefersReducedMotion ? (
-          <p className="text-3xl font-light leading-snug tracking-tight text-white md:text-4xl lg:text-5xl">
+          <p className="text-3xl font-light leading-snug tracking-tight text-black md:text-4xl lg:text-5xl">
             {CONTENT}
           </p>
         ) : (
