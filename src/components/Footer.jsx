@@ -7,14 +7,14 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="px-6 md:px-12 lg:px-20 py-12 md:py-16 border-t border-border">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-        <div className="flex flex-wrap gap-6 md:gap-8">
+    <footer className="bg-background px-6 py-16 md:px-12 md:py-20">
+      <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 md:flex-row md:justify-between md:gap-8">
+        <div className="flex flex-wrap items-center justify-center gap-6 md:gap-8">
           {socialLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="text-xs uppercase tracking-[0.15em] text-foreground/50 hover:text-foreground transition-colors duration-300"
+              className="text-[12px] tracking-tight text-muted transition-colors duration-200 hover:text-foreground"
               target={link.href.startsWith('mailto') ? undefined : '_blank'}
               rel={link.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
             >
@@ -23,7 +23,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <p className="text-xs text-foreground/30">
+        <p className="text-[12px] text-muted-foreground">
           © {new Date().getFullYear()} Lan Wy Bui
         </p>
       </div>

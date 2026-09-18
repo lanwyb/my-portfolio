@@ -1,88 +1,64 @@
 import { motion } from 'motion/react'
-import Dither from './Dither'
-import DecryptedText from './DecryptedText'
 import ToggleDecrypt from './ToggleDecrypt'
+
+// Apple's signature "expo-out" easing — long, soft tail. Used throughout the
+// site for entrance animations so the motion feel is consistent.
+const EASE = [0.16, 1, 0.3, 1]
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen w-full overflow-hidden bg-black"
+      className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-background px-6 md:px-12"
     >
-      {/* Dither Background - full-bleed, interactive */}
-      <div
-        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 0 }}
-      >
-        <Dither
-          waveColor={[0.5294117647058824, 0.5254901960784314, 0.5490196078431373]}
-          disableAnimation={false}
-          enableMouseInteraction={true}
-          mouseRadius={0.2}
-          colorNum={11}
-          pixelSize={1}
-          waveAmplitude={0.25}
-          waveFrequency={3.0}
-          waveSpeed={0.02}
-        />
-      </div>
+      <div className="mx-auto max-w-6xl text-center">
+        {/* Eyebrow — tiny tracked uppercase, fades in first. */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="text-[11px] uppercase tracking-[0.22em] text-muted"
+        >
+          Portfolio · 2026
+        </motion.p>
 
-      {/* Content layer - pointer-events:none so mouse passes through to Dither canvas */}
-      <div className="pointer-events-none relative z-10 flex min-h-screen flex-col justify-center">
-        {/* Line 1: Lan Wy - LEFT aligned (DecryptedText, decrypts in on load) */}
-        <div className="flex w-full justify-start border-b border-white/20">
-          <h1 className="font-display font-light text-[clamp(3.5rem,12vw,14rem)] leading-[0.85] tracking-[-0.01em] px-6 md:px-12 lg:px-20 py-2">
-            <DecryptedText
-              text="Lan Wy"
-              animateOn="view"
-              speed={60}
-              sequential={true}
-              revealDirection="start"
-              className="text-white"
-              encryptedClassName="text-white/40"
-              parentClassName="text-white"
-            />
-          </h1>
-        </div>
+        {/* Name — the headline. Apple uses semibold, very tight tracking,
+            comfortable line-height. clamp keeps it dramatic on desktop
+            without overflowing on mobile. */}
+        <motion.h1
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
+          className="mt-6 font-display text-[clamp(3.25rem,11vw,10rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-foreground md:mt-8"
+        >
+          Lan Wy Bui.
+        </motion.h1>
 
-        {/* Line 2: Bui - RIGHT aligned (DecryptedText, decrypts in on load) */}
-        <div className="flex w-full justify-end border-b border-white/20">
-          <h1 className="font-display font-light text-[clamp(3.5rem,12vw,14rem)] leading-[0.85] tracking-[-0.01em] px-6 md:px-12 lg:px-20 py-2">
-            <DecryptedText
-              text="Bui"
-              animateOn="view"
-              speed={60}
-              sequential={true}
-              revealDirection="start"
-              className="text-white"
-              encryptedClassName="text-white/40"
-              parentClassName="text-white"
-            />
-          </h1>
-        </div>
+        {/* Subtitle — large, muted, with the hover-toggle wrapped inline so
+            "AI Solution" ↔ "Product" still swaps on hover. */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.25, ease: EASE }}
+          className="mt-6 font-display text-[clamp(1.25rem,3.2vw,2.5rem)] font-normal leading-tight tracking-[-0.02em] text-muted md:mt-8"
+        >
+          <ToggleDecrypt
+            className="text-foreground"
+            encryptedClassName="text-muted-foreground"
+            parentClassName="text-foreground"
+          />
+          {' '}Engineer.
+        </motion.div>
 
-        {/* Line 3: AI Solution - LEFT aligned (hover-toggle, unchanged) */}
-        <div className="flex w-full justify-start border-b border-white/20">
-          <div className="font-display font-light text-[clamp(3.5rem,12vw,14rem)] leading-[0.85] tracking-[-0.01em] px-6 md:px-12 lg:px-20 py-2">
-            <ToggleDecrypt
-              className="text-white"
-              encryptedClassName="text-white/40"
-              parentClassName="text-white"
-            />
-          </div>
-        </div>
-
-        {/* Line 4: Engineer - RIGHT aligned (simple fade-in, no decrypt) */}
-        <div className="flex w-full justify-end">
-          <div className="font-display font-light text-[clamp(3.5rem,12vw,14rem)] leading-[0.85] tracking-[-0.01em] text-white px-6 md:px-12 lg:px-20 py-2">
-            <motion.span
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, ease: 'easeOut' }}
-            >
-              Engineer
-            </motion.span>
-          </div>
-        </div>
+        {/* Subdued scroll hint — barely there, fades in last. */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.7, ease: EASE }}
+          className="mt-16 text-[11px] uppercase tracking-[0.22em] text-muted-foreground md:mt-24"
+        >
+          Scroll
+        </motion.p>
       </div>
     </section>
   )
